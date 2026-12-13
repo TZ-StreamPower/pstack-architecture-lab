@@ -13,5 +13,7 @@ Every rule names what enforces it. A rule with no enforcer that gets broken twic
 | Rule | Enforced by |
 | --- | --- |
 | Agents never push to `main` | Branch protection |
-| One worktree per agent | `scripts/agent-worktree.sh` refuses a reused branch |
+| One worktree per agent | `scripts/agent-worktree.sh` refuses a reused branch or path and invalid names |
+| Verification never touches real data | `verify-app` launch seeds a scratch root and blocks network |
+| Verification drives this run's instance | `verify-app` doctor compares PID and data identity |
 | TODO | TODO |
