@@ -26,7 +26,7 @@ flowchart TD
 | 入口 / 模式 | `skills/poteto-mode/SKILL.md`（110 行） | 一个命令进入"严谨模式" | 它很短。只放触发条件和路由，细节下沉到 playbook 和 principle。`disable-model-invocation: true`，只能手动触发 |
 | Playbook | `skills/poteto-mode/playbooks/*.md` | 不同任务类型的固定步骤 | 第一步就把 playbook 步骤**原文复制进 todo list**，进度可见、不会跳步 |
 | Workflow skill | `swarm` `arena` `interrogate` `architect` | 并行与对抗 | swarm = 切片或赛跑 + 聚合；arena = N 份同题取最好；interrogate = 让别家模型攻击 diff，只保留能跑出来的发现 |
-| Principle | `principle-*`（23 个） | 判断标准 | 入口里只放一行"何时适用"的索引，用到才读全文——这是 **Guard the Context Window** 本身的实践 |
+| Principle | `principle-*`（24 个） | 判断标准 | 入口里只放一行"何时适用"的索引，用到才读全文——这是 **Guard the Context Window** 本身的实践 |
 | Agent 契约 | `agents/poteto-agent.md` + `worker.md`（11 行） | 子 agent 漂移 | 所有被启动的 agent，kickoff 第一行固定为 `Read <path>/worker.md before anything else.`；规则递归传给孙 agent |
 | 配置 / 适配 | `setup-pstack`、`docs/harness/claude-code.md` | 跨模型、跨 harness | 模型按**角色**配置（代码、判断、swarm 工人、评审 panel），不写死在 skill 里；harness 差异用一张映射表解决，不复制两套 skill |
 

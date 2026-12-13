@@ -30,10 +30,16 @@ def frontmatter(text):
     fields = {}
     if not m:
         return fields
+    key = None
     for line in m.group(1).splitlines():
+        if key and line[:1] in (" ", "\t"):
+            fields[key] = (fields[key] + " " + line.strip()).strip()
+            continue
         k, sep, v = line.partition(":")
         if sep:
-            fields[k.strip()] = v.strip().strip('"')
+            key = k.strip()
+            v = v.strip()
+            fields[key] = "" if v in (">", ">-", "|", "|-") else v.strip('"')
     return fields
 
 
