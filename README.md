@@ -25,6 +25,7 @@ docs/
   04-build-your-own.md      从"几个 agent 挤在一个仓库"到自己的 agent 系统，分阶段做法
   inventory.md              由脚本生成的全部 skill 清单
   notes/                    上游 playbook / skill 精读笔记，每条论断带 文件:行号
+  pilots/                   在真实仓库试点模板的报告
 scripts/
   sync-upstream.sh          按固定 commit 稀疏拉取 pstack
   inventory.py              生成 docs/inventory.md

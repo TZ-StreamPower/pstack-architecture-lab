@@ -14,13 +14,24 @@
   - `docs/inventory.md`：由 `scripts/inventory.py` 生成，不要手改
   - `template/`：协调员 skill `my-mode`、工人契约 `worker.md`、`feature` 和 `bug-fix` 两个 playbook、`verify-app` 骨架、`AGENTS.md` 规则表、`agent-worktree.sh`、`log-decision.sh`
   - CI：`.github/workflows/check.yml`
-  - `docs/notes/`：autopilot-full、autopilot-stack、figure-it-out、interrogate、arena、eval 六篇精读笔记，由 `scripts/check-notes.py` 校验引用
+  - `docs/notes/`：autopilot-full、autopilot-stack、figure-it-out、interrogate、arena、eval、benny-triage 七篇精读笔记，由 `scripts/check-notes.py` 校验引用
+  - 试点：`TZ-StreamPower/literature-management-agent` 已合并模板和填好的 `verify-app`，报告见 `docs/pilots/literature-management-agent.md`
+  - 试点经验已改回 `template/`；`template/` 新增只读分诊 skill `triage` 和 `.github/workflows/triage.yml`
 - 已验证（实际运行过）：同步脚本、清单的生成和 `--check`、`check-template.sh`；`agent-worktree.sh` 能建 worktree，会拒绝重复分支和非法名字；`log-decision.sh` 会转义公式字符。
 - 已验证：GitHub Actions 的 `check` 在 main@f3a2d4e 上跑绿。
-- 未验证：`template/` 还没在真实项目里用过；`verify-app` 里全是 `TODO`。
+- 已验证：试点里两个 worktree 并行跑测试和验证互不干扰；故意埋的 UI bug 单元测试没抓到，新开的验证 agent 用 `verify-app` 抓到并留下证据。
+- 未验证：阶段 1 的"抽查工人 PR 符合契约"和阶段 3 协调员 + 多工人并行还没在真实仓库跑过；分诊工作流没有真跑过（需要 API 密钥，操作者决定先不装）；试点脚本只在 Linux 上验证过，没在 Windows 上跑过。
 - 已知事实：上游 README 写的是 23 个 principle，实际文件和 `poteto-mode` 的索引都是 24 个，以文件为准。
 
-## 下一步（按顺序，每步结束有检查）
+## 下一步
+
+2026-12-13 交接里的 1–5 步已全部完成（lab PR #1–#3，试点 PR #1）。候选的后续工作：
+
+- 在试点仓库按 `docs/04` 阶段 3 跑一次协调员 + 多工人的真实任务，顺便完成阶段 1 的抽查。
+- 在 Windows 上跑一遍试点的 `verify.py all`。
+- 有真实 issue 后，再决定要不要在试点仓库启用分诊工作流。
+
+## 已完成的步骤（2026-12-13 交接，保留作记录）
 
 1. **CI 跑绿。** 第一次推送后看 Actions 结果，有失败就修。检查：`check` 工作流通过。
 2. **精读上游并补研究笔记。** 读还没深入的部分（playbook 在上游 `skills/poteto-mode/playbooks/` 下）：`playbooks/autopilot-full.md`、`autopilot-stack.md`、`figure-it-out`、`interrogate`、`arena`、`eval`。每读一个，在 `docs/` 下补一篇短笔记，写清它解决什么问题、关键规则、哪些值得放进 `template/`。检查：每篇笔记里的论断都能指到上游的 `文件:行号`。
