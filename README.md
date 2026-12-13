@@ -23,6 +23,7 @@ docs/
   02-quality-gates.md       验收怎么做：verification skill、feature map、swarm 验证、决策日志
   03-coordinator-loops.md   帖子里的"协调员 / 内循环 / 外循环"对应到 pstack 哪些文件
   04-build-your-own.md      从"几个 agent 挤在一个仓库"到自己的 agent 系统，分阶段做法
+  05-integration.md         整套机制一页说清；截图里哪些开源、能否整合、推荐架构
   inventory.md              由脚本生成的全部 skill 清单
   notes/                    上游 playbook / skill 精读笔记，每条论断带 文件:行号
 scripts/
@@ -42,4 +43,4 @@ python3 scripts/inventory.py        # 重新生成清单
 python3 scripts/check-notes.py      # 校验笔记引用
 ```
 
-建议阅读顺序：`docs/01` → 上游 `skills/poteto-mode/SKILL.md` 和 `worker.md` → `docs/02` → 上游 `skills/create-verification-skill/` → `docs/03` → 上游 `automations/benny/` → `docs/04`。
+建议阅读顺序：`docs/01` → 上游 `skills/poteto-mode/SKILL.md` 和 `worker.md` → `docs/02` → 上游 `skills/create-verification-skill/` → `docs/03` → 上游 `automations/benny/` → `docs/04`。只想要结论的话，直接读 `docs/05`。
