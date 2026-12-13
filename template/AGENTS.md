@@ -16,4 +16,5 @@ Every rule names what enforces it. A rule with no enforcer that gets broken twic
 | One worktree per agent | `scripts/agent-worktree.sh` refuses a reused branch or path and invalid names |
 | Verification never touches real data | `verify-app` launch seeds a scratch root and blocks network |
 | Verification drives this run's instance | `verify-app` doctor compares PID and data identity |
+| Triage never writes to GitHub | `.github/workflows/triage.yml` job token is read-only; no app token is minted |
 | TODO | TODO |
