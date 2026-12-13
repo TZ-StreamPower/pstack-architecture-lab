@@ -24,10 +24,12 @@ docs/
   03-coordinator-loops.md   帖子里的"协调员 / 内循环 / 外循环"对应到 pstack 哪些文件
   04-build-your-own.md      从"几个 agent 挤在一个仓库"到自己的 agent 系统，分阶段做法
   inventory.md              由脚本生成的全部 skill 清单
+  notes/                    上游 playbook / skill 精读笔记，每条论断带 文件:行号
 scripts/
   sync-upstream.sh          按固定 commit 稀疏拉取 pstack
   inventory.py              生成 docs/inventory.md
   check-template.sh         校验 template/ 里每个 skill 的 frontmatter 和链接
+  check-notes.py            校验 docs/notes/ 的每条论断都有能解析的上游引用
 template/                   可直接复制进你自己仓库的脚手架（Claude Code 目录结构）
 ```
 
@@ -37,6 +39,7 @@ template/                   可直接复制进你自己仓库的脚手架（Clau
 ./scripts/sync-upstream.sh          # 拉上游
 python3 scripts/inventory.py        # 重新生成清单
 ./scripts/check-template.sh         # 校验模板
+python3 scripts/check-notes.py      # 校验笔记引用
 ```
 
 建议阅读顺序：`docs/01` → 上游 `skills/poteto-mode/SKILL.md` 和 `worker.md` → `docs/02` → 上游 `skills/create-verification-skill/` → `docs/03` → 上游 `automations/benny/` → `docs/04`。
