@@ -8,3 +8,4 @@ jobs:
       - run: ./scripts/check-template.sh
       - run: ./scripts/sync-upstream.sh
       - run: python3 scripts/inventory.py --check
+      - run: python3 scripts/check-notes.py
