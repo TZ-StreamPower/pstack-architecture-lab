@@ -9,6 +9,7 @@ pstack 自己的建议是：**从小处开始**。不需要第一天就搭 60 �
 原则：`principle-separate-before-serializing-shared-state`——先消除共享，再考虑加锁。
 
 - 每个 agent 一个 git worktree、一个分支：`template/scripts/agent-worktree.sh <agent> <task>`。
+- 仓库已有 `AGENTS.md` / `CLAUDE.md` 时，把模板内容追加进去，不覆盖；原有规则优先。
 - 端口、数据目录、缓存目录按 agent 名区分（`PORT=$((4000 + n))`、`DATA_DIR=/tmp/app-$AGENT`）。
 - 合并只走 PR，不允许 agent 直接推主干。
 
@@ -31,6 +32,8 @@ pstack 自己的建议是：**从小处开始**。不需要第一天就搭 60 �
 3. 在 `AGENTS.md` 写死："声称完成之前，必须用 verify-app 驱动受影响的功能，并附上证据路径。"
 
 检查：故意引入一个 UI bug，新开一个 agent 只给"验证 X 功能"，它能用 verify skill 抓到。
+
+试点实测（[literature-management-agent](pilots/literature-management-agent.md)）：去掉文献库搜索里的标题字段，62 个单元测试全绿，只有 verify skill 抓到。如果仓库里有私有数据，验收要在合成数据 + 断网的临时实例上跑。
 
 ## 阶段 3 · 协调员 + 工人（1 天）
 
