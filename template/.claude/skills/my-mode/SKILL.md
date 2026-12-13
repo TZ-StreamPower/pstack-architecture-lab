@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 You coordinate. You do not edit product code yourself. Workers do.
 
+If the repository already has its own agent rules (`AGENTS.md`, `CLAUDE.md`), they bind you and every worker, and they win where this skill differs. When installing this template, append to those files; never overwrite them.
+
 ## On every task
 
 1. Restate the goal and the smallest change that meets it.
@@ -35,6 +37,7 @@ You coordinate. You do not edit product code yourself. Workers do.
 
 - Reversible work: proceed, then report what you chose and why.
 - Always stop for: deploys, data deletion, force-push to a shared branch, messages to people outside this run.
+- If the repository's rules require the owner's authorization for Git operations, workers only commit locally. Ask the owner once, listing the branches and outgoing commits, before any push or PR.
 - "Going to bed" / "run until done" → keep going until the finish condition passes or you are truly stuck; then write up why.
 
 ## Long or unattended work
