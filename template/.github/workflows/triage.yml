@@ -1,0 +1,44 @@
+# Read-only outer-loop triage. Writes .triage/report.md as a run artifact and to the job summary.
+# Needs the ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN) repository secret.
+# Read-only is enforced by the token, not by the prompt: the job token can only read,
+# and github_token is passed so the action does not mint a Claude GitHub App token.
+name: triage
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+concurrency:
+  group: triage
+  cancel-in-progress: false
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: "/triage"
+          claude_args: |
+            --max-turns 40
+            --allowedTools "Read,Grep,Glob,Write,Bash(gh issue list:*),Bash(gh issue view:*),Bash(git log:*),Bash(mkdir -p .triage)"
+      - name: Publish report
+        if: always()
+        run: |
+          if [ -f .triage/report.md ]; then cat .triage/report.md >> "$GITHUB_STEP_SUMMARY"; else echo "no report written" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triage-report
+          path: .triage/
+          if-no-files-found: ignore

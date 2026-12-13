@@ -14,4 +14,5 @@ Every rule names what enforces it. A rule with no enforcer that gets broken twic
 | --- | --- |
 | Agents never push to `main` | Branch protection |
 | One worktree per agent | `scripts/agent-worktree.sh` refuses a reused branch |
+| Triage never writes to GitHub | `.github/workflows/triage.yml` job token is read-only; no app token is minted |
 | TODO | TODO |
