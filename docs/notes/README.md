@@ -12,3 +12,4 @@
 | [interrogate](interrogate.md) | `skills/interrogate/SKILL.md:9` | 对抗评审，只保留跑出来的发现 |
 | [arena](arena.md) | `skills/arena/SKILL.md:3` | N 个候选并行，选底座再嫁接 |
 | [eval](eval.md) | `skills/poteto-mode/playbooks/eval.md:3` | 给 skill/prompt 改动做盲测实验 |
+| [benny-triage](benny-triage.md) | `automations/benny/skills/triage-issue-reports/SKILL.md:9` | 外循环分诊；落到 template 时改成只读 |

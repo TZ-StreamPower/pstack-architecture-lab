@@ -63,6 +63,8 @@ pstack 对应工具：`/correct`（挖历史里的错误类别并编码）、`/r
 
 在 Claude Code 里可以用定时任务或 GitHub Actions 触发；在 Cursor 里用 Automations。
 
+模板里的只读版本：`template/.claude/skills/triage/` + `template/.github/workflows/triage.yml`。只写报告和标记，不写 GitHub；只读由令牌权限保证。说明见 [notes/benny-triage](notes/benny-triage.md)。
+
 ## 模型分工（参考 pstack 默认值，按你可用的改）
 
 | 角色 | 默认 | 说明 |
